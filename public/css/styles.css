@@ -40,3 +40,16 @@ button:disabled { opacity:.6; cursor:wait; }
 .site-footer { background:var(--sage); border-top:1px solid var(--border); padding:22px 0; margin-top:35px; }
 @media(max-width:800px) { .search-panel,.pet-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:550px) { .hero,.search-panel,.pet-grid { grid-template-columns:1fr; } .hero { gap:20px; } }
+
+.interior { padding:40px 0; min-height:65vh; }
+.interior .panel h2 { margin-top:24px; }
+.interior .panel h2:first-child { margin-top:0; }
+.interior details { border-bottom:1px solid var(--border); padding:12px 0; }
+summary { cursor:pointer; font-weight:600; }
+.auth-panel { max-width:460px; }
+.auth-panel label,.tracker-form label { margin:12px 0; }
+.tracker-grid,.detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.swiper { width:100%; background:var(--sage); }
+.swiper-slide img { width:100%; height:350px; object-fit:contain; }
+.description { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:650px){.tracker-grid,.detail-grid{grid-template-columns:1fr;}}
