@@ -18,7 +18,7 @@ const PawMatch = (() => {
         return data;
     }
     function notify(title, message = '', icon = 'success') {
-        if (window.Swal) return Swal.fire({title,text:message,icon,confirmButtonColor:'#426b55'});
+        if (window.Swal) return Swal.fire({title,text:message,icon,confirmButtonColor:'#355c80'});
         alert(title + '\n' + message);
     }
     function requireLogin() { if (session()?.access_token) return true; location.href='/login.html'; return false; }
