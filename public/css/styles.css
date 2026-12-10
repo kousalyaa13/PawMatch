@@ -53,3 +53,7 @@ summary { cursor:pointer; font-weight:600; }
 .swiper-slide img { width:100%; height:350px; object-fit:contain; }
 .description { white-space:pre-wrap; overflow-wrap:anywhere; }
 @media(max-width:650px){.tracker-grid,.detail-grid{grid-template-columns:1fr;}}
+
+.detail-photo { background:#dce7f0; }
+.detail-photo img { display:block; width:100%; height:350px; object-fit:contain; }
+.swiper { --swiper-theme-color:#355c80; }
