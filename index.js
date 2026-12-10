@@ -91,6 +91,25 @@ app.get('/api/pets', async (req, res) => {
     }
 });
 
+// Additional read-only nØkill endpoints
+app.get('/api/pets/:id', async (req,res) => {
+    if (!/^\d+$/.test(req.params.id)) return res.status(400).json({error:'Invalid pet ID'});
+    try {
+        const response = await fetch(nokillUrl+'/pets/'+req.params.id,{headers:{Authorization:'Bearer '+nokillKey,Accept:'application/json'},signal:AbortSignal.timeout(15000)});
+        if (!response.ok) return res.status(response.status===404?404:502).json({error:'Pet listing unavailable'});
+        res.json(await response.json());
+    } catch(error) { res.status(502).json({error:'Unable to load pet'}); }
+});
+app.get('/api/shelters', async (req,res) => {
+    try {
+        const params = new URLSearchParams({limit:'20'});
+        for(const key of ['zip','radius']) if(typeof req.query[key]==='string') params.set(key,req.query[key]);
+        const response = await fetch(nokillUrl+'/shelters?'+params,{headers:{Authorization:'Bearer '+nokillKey,Accept:'application/json'},signal:AbortSignal.timeout(15000)});
+        if(!response.ok) return res.status(502).json({error:'Shelter search unavailable'});
+        res.json(await response.json());
+    } catch(error) { res.status(502).json({error:'Unable to load shelters'}); }
+});
+
 // ====================
 // AUTHENTICATION
 // ====================
