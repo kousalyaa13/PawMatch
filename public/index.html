@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawMatch | Find Pets</title>
+<link rel="stylesheet" href="/css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+<script src="/js/common.js" defer></script>
+<script src="/js/home.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container">
+<section class="hero">
+<div><h1>Find your new best friend.</h1><p>Search for adoptable pets near you, save your favorites, and keep track of your adoption journey.</p><a class="btn btn-primary" href="#find-pets">Browse pets</a></div>
+<img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800&auto=format&fit=crop&q=80" alt="Golden retriever">
+</section>
+<section id="find-pets">
+<h2>Find adoptable pets</h2>
+<form id="pet-search" class="search-panel">
+<label>ZIP code<input id="zip" value="20740" pattern="[0-9]{5}" inputmode="numeric" required></label>
+<label>Distance<select id="radius"><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option></select></label>
+<label>Pet type<select id="species"><option value="">All pets</option><option value="dog">Dogs</option><option value="cat">Cats</option></select></label>
+<label>Size<select id="size"><option value="">Any size</option><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label>
+<button class="btn btn-primary">Search</button>
+</form>
+<p id="results-count" role="status"></p>
+<div id="pet-results" class="pet-grid"></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>
