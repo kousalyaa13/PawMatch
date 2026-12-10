@@ -22,7 +22,7 @@ const PawMatch = (() => {
         alert(title + '\n' + message);
     }
     function requireLogin() { if (session()?.access_token) return true; location.href='/login.html'; return false; }
-    function photoUrls(pet) { return (Array.isArray(pet.photos) ? pet.photos : []).map(p => safeUrl(typeof p === 'string' ? p : p?.url)).filter(Boolean); }
+    function photoUrls(pet) { return [...new Set((Array.isArray(pet.photos) ? pet.photos : []).map(p => safeUrl(typeof p === 'string' ? p : p?.url || p?.full || p?.large || p?.original || p?.src)).filter(Boolean))]; }
     function normalizePet(pet) { return {pet_id:String(pet.id),pet_name:pet.name || 'Unnamed pet',breed:pet.breed || 'Unknown breed',species:pet.species,size:pet.size,image_url:photoUrls(pet)[0] || null,location:[pet.city,pet.state].filter(Boolean).join(', '),listing_url:safeUrl(pet.url) || null}; }
     function cachePet(pet) { try { sessionStorage.setItem('pawmatch_pet_'+pet.id,JSON.stringify(pet)); } catch {} }
     function getPet(id) { try { return JSON.parse(sessionStorage.getItem('pawmatch_pet_'+id)); } catch { return null; } }
@@ -49,7 +49,7 @@ const PawMatch = (() => {
     function empty(el,title,message) { el.innerHTML='<div class="empty-state"><h3>'+escapeHTML(title)+'</h3><p>'+escapeHTML(message)+'</p></div>'; }
     document.addEventListener('DOMContentLoaded', () => {
         const header=document.getElementById('site-header'), footer=document.getElementById('site-footer');
-        const links=[['/','Find Pets'],['/favorites.html','Favorites'],['/tracker.html','Adoption Tracker'],['/shelters.html','Shelters'],['/about.html','About Us'],['/nokill.html','About nØkill'],['/help.html','Help & Contact']];
+        const links=[['/','Find Pets'],['/favorites.html','Favorites'],['/tracker.html','Adoption Tracker'],['/shelters.html','Shelters'],['/about.html','About Us'],['/nokill.html','About nØkill']];
         if(header) { header.className='site-header'; header.innerHTML='<div class="container navbar"><a class="logo" href="/">PawMatch</a><nav class="nav-links" aria-label="Main navigation">'+links.map(([url,label])=>'<a href="'+url+'" class="'+(location.pathname===url?'active':'')+'">'+label+'</a>').join('')+(session()?.access_token?'<button id="logout" class="btn btn-outline">Log out</button>':'<a href="/login.html">Log in</a>')+'</nav></div>'; document.getElementById('logout')?.addEventListener('click',logout); }
         if(footer) { footer.className='site-footer'; footer.innerHTML='<div class="container">PawMatch | INST377 Project<br>Created by Kousalya Potti and Isabelle Thomas<br>Pet data from <a href="https://www.nokillnetwork.org/">nØkill Network</a>.</div>'; }
     });
