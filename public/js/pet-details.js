@@ -1,10 +1,12 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  // Get the page container and pet ID from the URL.
   const el = document.querySelector("#detail");
   const id = new URLSearchParams(location.search).get("id");
   let pet = PawMatch.getPet(id);
   try {
     if (!id) throw Error("Pet ID is missing");
     PawMatch.loading(el);
+
     // The detail endpoint may contain more photos than search results.
     try {
       const data = await PawMatch.api("/api/pets/" + encodeURIComponent(id));
@@ -23,6 +25,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!pet) throw error;
     }
     if (!pet?.id) throw Error("Pet not found");
+    // Prepare pet data and build the photo gallery.
     const p = PawMatch.normalizePet(pet);
     const e = PawMatch.escapeHTML;
     const photos = PawMatch.photoUrls(pet);
@@ -68,17 +71,31 @@ document.addEventListener("DOMContentLoaded", async () => {
           '" target="_blank" rel="noopener">Original listing</a>'
         : "") +
       '<button id="save" class="btn btn-outline">Save</button><button id="track" class="btn btn-outline">Track adoption</button></div></section></div>';
-    if (photos.length > 1 && window.Swiper)
-      new Swiper(".swiper", {
+    
+      // Enable the photo carousel when multiple photos are available.
+      if (photos.length > 1 && window.Swiper) new Swiper(".swiper", {
+        loop: true,
+        speed: 600,
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
         navigation: {
           nextEl: ".swiper-button-next",
           prevEl: ".swiper-button-prev",
         },
-        pagination: { el: ".swiper-pagination", clickable: true },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
       });
+
+    // Connect the buttons to the shared favorite and tracking actions.
     document.querySelector("#save").onclick = () => PawMatch.saveFavorite(pet);
     document.querySelector("#track").onclick = () => PawMatch.trackPet(pet);
   } catch (error) {
+    // Show a friendly message if the pet details could not be loaded.
     PawMatch.empty(el, "Pet unavailable", error.message);
   }
 });
