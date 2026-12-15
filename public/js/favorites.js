@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Favorites are available only to signed-in users.
   if (!PawMatch.requireLogin()) return;
   const el = document.querySelector("#favorites"),
     e = PawMatch.escapeHTML;
@@ -45,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
       PawMatch.empty(el, "Unable to load favorites", err.message);
     }
   }
+  // Remove a saved pet when its button is clicked.
   el.addEventListener("click", async (ev) => {
     const b = ev.target.closest("[data-remove]");
     if (!b) return;

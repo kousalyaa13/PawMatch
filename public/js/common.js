@@ -1,5 +1,7 @@
 const PawMatch = (() => {
   const key = "pawmatch_session";
+
+  // Escape text before adding it to generated HTML.
   const escapeHTML = (value) =>
     String(value ?? "").replace(
       /[&<>"']/g,
@@ -30,6 +32,7 @@ const PawMatch = (() => {
   function saveSession(value) {
     sessionStorage.setItem(key, JSON.stringify(value));
   }
+  // Clear the saved login and send the user to the login page.
   function logout() {
     sessionStorage.removeItem(key);
     location.href = "/html/login.html";
@@ -44,6 +47,7 @@ const PawMatch = (() => {
     if (!response.ok) throw new Error(data.error || "Request failed");
     return data;
   }
+  // Show a message using SweetAlert when available.
   function notify(title, message = "", icon = "success") {
     if (window.Swal)
       return Swal.fire({
@@ -59,6 +63,8 @@ const PawMatch = (() => {
     location.href = "/html/login.html";
     return false;
   }
+
+  // Normalize pet photos and fields for use across the app.
   function photoUrls(pet) {
     return [
       ...new Set(
@@ -126,6 +132,7 @@ const PawMatch = (() => {
       notify("Could not track pet", error.message, "error");
     }
   }
+  // Create the shared pet card used in search results.
   function petCard(pet) {
     const p = normalizePet(pet);
     cachePet(pet);
@@ -160,6 +167,8 @@ const PawMatch = (() => {
       escapeHTML(message) +
       "</p></div>";
   }
+
+  // Fill the shared site header and footer on each page.
   document.addEventListener("DOMContentLoaded", () => {
     const header = document.getElementById("site-header"),
       footer = document.getElementById("site-footer");
@@ -199,6 +208,8 @@ const PawMatch = (() => {
         '<div class="container">PawMatch | INST377 Project<br>Created by Kousalya Potti and Isabelle Thomas<br>Pet data from <a href="https://www.nokillnetwork.org/">nØkill Network</a>.</div>';
     }
   });
+
+  // Handle save buttons added to pet cards.
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-favorite]");
     if (button) {
@@ -206,6 +217,8 @@ const PawMatch = (() => {
       if (pet) saveFavorite(pet);
     }
   });
+
+  // Replace broken pet images with a placeholder.
   document.addEventListener(
     "error",
     (event) => {

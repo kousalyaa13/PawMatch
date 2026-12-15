@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // The adoption tracker requires a signed-in user.
   if (!PawMatch.requireLogin()) return;
   const el = document.querySelector("#applications"),
     e = PawMatch.escapeHTML,
@@ -58,6 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       PawMatch.empty(el, "Unable to load tracker", err.message);
     }
   }
+  // Save updates to a tracked pet's progress and notes.
   el.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const f = ev.target,
@@ -74,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
       PawMatch.notify("Error", err.message, "error");
     }
   });
+  // Remove a tracked pet after the user confirms.
   el.addEventListener("click", async (ev) => {
     if (
       !ev.target.closest("[data-delete]") ||

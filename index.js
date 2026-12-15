@@ -8,6 +8,7 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000;
 
+// Set up JSON parsing and serve the frontend files.
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -35,13 +36,13 @@ Object.entries(oldPagePaths).forEach(([oldPath, newPath]) => {
   });
 });
 
-// Environment variables
+// Read API credentials and service URLs from the environment.
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const nokillKey = process.env.NOKILL_API_KEY;
 const nokillUrl = process.env.NOKILL_API_BASE_URL;
 
-// Supabase client
+// Create the Supabase client used by the API routes.
 const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
     persistSession: false,
@@ -107,7 +108,7 @@ app.get("/api/pets", async (req, res) => {
   }
 });
 
-// Additional read-only nØkill endpoints
+// Load one pet's full details and search for nearby shelters.
 app.get("/api/pets/:id", async (req, res) => {
   if (!/^\d+$/.test(req.params.id))
     return res.status(400).json({ error: "Invalid pet ID" });
@@ -199,7 +200,7 @@ app.post("/api/auth/login", async (req, res) => {
   res.json(data);
 });
 
-// Verify user and create a user-specific client
+// Verify the user's token and create a user-specific database client.
 async function requireAuth(req, res, next) {
   const authorization = req.headers.authorization;
 

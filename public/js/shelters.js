@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Get the shelter search form and results area.
   const form = document.querySelector("#shelter-search"),
     el = document.querySelector("#shelter-results"),
     e = PawMatch.escapeHTML;
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       PawMatch.empty(el, "Unable to load shelters", err.message);
     }
   }
+  // Search again when the user changes the search options.
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
     load();

@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Handle login and account creation on the authentication form.
   const form = document.querySelector("#auth-form"),
     message = document.querySelector("#auth-message");
   async function submit(mode) {
@@ -22,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
       message.textContent = e.message;
     }
   }
+  // Send form submissions to the login endpoint.
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     submit("login");

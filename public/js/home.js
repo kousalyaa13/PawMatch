@@ -1,8 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Read the pet search controls and result containers.
   const form = document.getElementById("pet-search");
   const results = document.getElementById("pet-results");
   const count = document.getElementById("results-count");
   const button = form.querySelector("button");
+  // Search for pets and display matching results.
   async function searchPets() {
     PawMatch.loading(results);
     count.textContent = "";
@@ -32,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
       button.disabled = false;
     }
   }
+  // Run a new search when the form is submitted.
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     searchPets();

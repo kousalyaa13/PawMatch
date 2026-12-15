@@ -72,8 +72,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         : "") +
       '<button id="save" class="btn btn-outline">Save</button><button id="track" class="btn btn-outline">Track adoption</button></div></section></div>';
     
-      // Enable the photo carousel when multiple photos are available.
-      if (photos.length > 1 && window.Swiper) new Swiper(".swiper", {
+    // Enable the photo carousel when multiple photos are available.
+    if (photos.length > 1 && window.Swiper) new Swiper(".swiper", {
         loop: true,
         speed: 600,
         autoplay: {
