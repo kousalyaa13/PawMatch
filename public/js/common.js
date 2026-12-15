@@ -32,7 +32,7 @@ const PawMatch = (() => {
   }
   function logout() {
     sessionStorage.removeItem(key);
-    location.href = "/login.html";
+    location.href = "/html/login.html";
   }
   async function api(endpoint, options = {}) {
     const headers = { Accept: "application/json", ...options.headers };
@@ -56,7 +56,7 @@ const PawMatch = (() => {
   }
   function requireLogin() {
     if (session()?.access_token) return true;
-    location.href = "/login.html";
+    location.href = "/html/login.html";
     return false;
   }
   function photoUrls(pet) {
@@ -143,7 +143,7 @@ const PawMatch = (() => {
       p.location || "Location unavailable"
     )}</p><p>${escapeHTML(
       [pet.species, pet.sex, pet.size].filter(Boolean).join(" · ")
-    )}</p><div class="card-actions"><a class="btn btn-primary" href="/pet-details.html?id=${encodeURIComponent(
+    )}</p><div class="card-actions"><a class="btn btn-primary" href="/html/pet-details.html?id=${encodeURIComponent(
       pet.id
     )}">View details</a><button class="btn btn-outline" data-favorite="${escapeHTML(
       pet.id
@@ -165,11 +165,11 @@ const PawMatch = (() => {
       footer = document.getElementById("site-footer");
     const links = [
       ["/", "Find Pets"],
-      ["/favorites.html", "Favorites"],
-      ["/tracker.html", "Adoption Tracker"],
-      ["/shelters.html", "Shelters"],
-      ["/about.html", "About Us"],
-      ["/nokill.html", "About nØkill"],
+      ["/html/favorites.html", "Favorites"],
+      ["/html/tracker.html", "Adoption Tracker"],
+      ["/html/shelters.html", "Shelters"],
+      ["/html/about.html", "About Us"],
+      ["/html/nokill.html", "About nØkill"],
     ];
     if (header) {
       header.className = "site-header";
@@ -189,7 +189,7 @@ const PawMatch = (() => {
           .join("") +
         (session()?.access_token
           ? '<button id="logout" class="btn btn-outline">Log out</button>'
-          : '<a href="/login.html">Log in</a>') +
+          : '<a href="/html/login.html">Log in</a>') +
         "</nav></div>";
       document.getElementById("logout")?.addEventListener("click", logout);
     }

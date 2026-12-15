@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
             e(p.breed) +
             "</p><p>" +
             e(p.location) +
-            '</p><div class="card-actions"><a class="btn btn-primary" href="/pet-details.html?id=' +
+            '</p><div class="card-actions"><a class="btn btn-primary" href="/html/pet-details.html?id=' +
             encodeURIComponent(p.pet_id) +
             '">Details</a>' +
             (PawMatch.safeUrl(p.listing_url)

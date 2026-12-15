@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
+<html>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PawMatch | Find Pets</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
@@ -14,6 +11,7 @@
     <main class="container">
       <section id="find-pets">
         <h2>Find adoptable pets</h2>
+        <!-- Search for pets by location, distance, type, and size. -->
         <form id="pet-search" class="search-panel">
           <label
             >ZIP code<input
@@ -49,6 +47,7 @@
           <button class="btn btn-primary">Search</button>
         </form>
         <p id="results-count" role="status"></p>
+        <!-- Search results are added here by the home page script. -->
         <div id="pet-results" class="pet-grid"></div>
       </section>
     </main>

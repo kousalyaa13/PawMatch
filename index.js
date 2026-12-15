@@ -11,6 +11,30 @@ const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
+// Serve the home page and redirect old page URLs to the html folder.
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "html", "index.html"));
+});
+
+const oldPagePaths = {
+  "/index.html": "/",
+  "/about.html": "/html/about.html",
+  "/favorites.html": "/html/favorites.html",
+  "/login.html": "/html/login.html",
+  "/nokill.html": "/html/nokill.html",
+  "/pet-details.html": "/html/pet-details.html",
+  "/shelters.html": "/html/shelters.html",
+  "/tracker.html": "/html/tracker.html",
+};
+
+Object.entries(oldPagePaths).forEach(([oldPath, newPath]) => {
+  app.get(oldPath, (req, res) => {
+    const queryIndex = req.originalUrl.indexOf("?");
+    const query = queryIndex === -1 ? "" : req.originalUrl.slice(queryIndex);
+    res.redirect(301, newPath + query);
+  });
+});
+
 // Environment variables
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;

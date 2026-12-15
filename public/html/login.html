@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
+<html >
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PawMatch | Log in or create an account</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
@@ -13,6 +10,7 @@
     <header id="site-header"></header>
     <main class="container interior">
       <h1>Log in or create an account</h1>
+      <!-- This form supports both logging in and creating an account. -->
       <section class="panel auth-panel">
         <form id="auth-form">
           <label
@@ -36,6 +34,7 @@
             </button>
           </div>
         </form>
+        <!-- Authentication updates this area with status messages. -->
         <p id="auth-message" role="status"></p>
       </section>
     </main>

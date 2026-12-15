@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
+<html>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PawMatch | Shelters</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <script src="/js/common.js" defer></script>
@@ -13,6 +10,7 @@
     <main class="container interior">
       <h1>Find Shelters</h1>
       <p>Search the nØkill Network directory for shelters and rescue groups.</p>
+      <!-- Search the shelter directory by ZIP code and distance. -->
       <form id="shelter-search" class="search-panel">
         <label
           >ZIP code<input
@@ -28,6 +26,7 @@
           </select></label
         ><button class="btn btn-primary">Search</button>
       </form>
+      <!-- Matching shelters are displayed here. -->
       <div id="shelter-results" class="pet-grid"></div>
       <p>
         <a href="https://www.nokillnetwork.org/"
