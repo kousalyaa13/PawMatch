@@ -12,28 +12,9 @@ const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
-// Serve the home page and redirect old page URLs to the html folder.
+// Serve the home page from the html folder.
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "html", "index.html"));
-});
-
-const oldPagePaths = {
-  "/index.html": "/",
-  "/about.html": "/html/about.html",
-  "/favorites.html": "/html/favorites.html",
-  "/login.html": "/html/login.html",
-  "/nokill.html": "/html/nokill.html",
-  "/pet-details.html": "/html/pet-details.html",
-  "/shelters.html": "/html/shelters.html",
-  "/tracker.html": "/html/tracker.html",
-};
-
-Object.entries(oldPagePaths).forEach(([oldPath, newPath]) => {
-  app.get(oldPath, (req, res) => {
-    const queryIndex = req.originalUrl.indexOf("?");
-    const query = queryIndex === -1 ? "" : req.originalUrl.slice(queryIndex);
-    res.redirect(301, newPath + query);
-  });
 });
 
 // Read API credentials and service URLs from the environment.
@@ -108,7 +89,7 @@ app.get("/api/pets", async (req, res) => {
   }
 });
 
-// Load one pet's full details and search for nearby shelters.
+// Load one pet's full details.
 app.get("/api/pets/:id", async (req, res) => {
   if (!/^\d+$/.test(req.params.id))
     return res.status(400).json({ error: "Invalid pet ID" });

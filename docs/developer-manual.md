@@ -12,7 +12,7 @@ The frontend also uses SweetAlert2 for notifications and Swiper.js for pet photo
 
 ### Prerequisites
 
-- Node.js
+- Node.js 22 or newer
 - npm
 - Git
 - Supabase account and database
@@ -45,7 +45,6 @@ The frontend also uses SweetAlert2 for notifications and Swiper.js for pet photo
    SUPABASE_KEY=your_supabase_key
    NOKILL_API_KEY=your_api_key
    NOKILL_API_BASE_URL=https://www.nokillnetwork.org/api/v1
-   NOKILL_API_KEY_HEADER=Authorization
    PORT=3000
    ```
 
@@ -55,8 +54,40 @@ The frontend also uses SweetAlert2 for notifications and Swiper.js for pet photo
 
 The application uses two Supabase tables:
 
-- `favorites`: Stores saved pets and their information.
-- `applications`: Stores adoption statuses, notes, and important dates.
+### `favorites` 
+
+| Column | Description | 
+| --- | --- | 
+| `id` | Primary key for the record | 
+| `user_id` | ID of the user who saved the pet (links to the Supabase auth user) | 
+| `pet_id` | Pet ID from the nØkill Network API | 
+| `pet_name` | Name of the pet | 
+| `breed` | Breed of the pet | 
+| `species` | Dog or cat | 
+| `size` | Small, medium, or large | 
+| `image_url` | Link to the pet's main photo | 
+| `location` | City and state of the pet | 
+| `listing_url` | Link to the original listing | 
+| `notes` | Optional notes | 
+| `created_at` | Timestamp the record was created | 
+
+### `applications` 
+
+| Column | Description | 
+| --- | --- | 
+| `id` | Primary key for the record |
+| `user_id` | ID of the user who is tracking the pet | 
+| `pet_id` | Pet ID from the nØkill Network API | 
+| `pet_name` | Name of the pet | 
+| `image_url` | Link to the pet's main photo | 
+| `listing_url` | Link to the original listing | 
+| `status` | Interested, Applied, Interview Scheduled, or Adopted | 
+| `notes` | The user's personal notes | 
+| `application_date` | Date the user applied | 
+| `interview_date` | Date of the interview | 
+| `adopted_date` | Date the pet was adopted | 
+| `created_at` | Timestamp the record was created | 
+| `updated_at` | Timestamp of the last update |
 
 Both tables use a `user_id` column to connect records to individual users.
 
@@ -134,7 +165,7 @@ All favorites and application endpoints require user authentication.
 - Some pet listings do not include photos or complete information.
 - The image slider only appears when a pet has multiple photos.
 - Pet and shelter information depends on the availability of the external API.
-- Users must log in again when their session expires.
+- Users must log in again after closing the tab.
 - The Adoption Tracker does not submit official adoption applications to shelters.
 
 ## Future Development

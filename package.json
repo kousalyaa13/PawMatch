@@ -1,17 +1,17 @@
 {
-  "name": "inst377-week13-sampleapp-fa26",
+  "name": "pawmatch",
   "version": "1.0.0",
-  "description": "Week 13 Sample app for Vercel Deployment",
-  "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
+  "description": "PawMatch is a pet adoption web app for finding adoptable pets.",
+  "homepage": "https://github.com/kousalyaa13/PawMatch#readme",
   "bugs": {
-    "url": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/issues"
+    "url": "https://github.com/kousalyaa13/PawMatch/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anmoldash98/inst377-week13-sampleapp-fa26.git"
+    "url": "git+https://github.com/kousalyaa13/PawMatch.git"
   },
   "license": "ISC",
-  "author": "Anmol Dash",
+  "author": "Kousalya Potti and Isabelle Thomas",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
@@ -20,10 +20,8 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
-    "body-parser": "^2.4.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "nodemon": "^3.1.14",
-    "usa-state-validator": "^1.0.6"
+    "nodemon": "^3.1.14"
   }
 }

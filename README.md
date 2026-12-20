@@ -10,7 +10,11 @@ The application uses the nØkill Network API to retrieve real pet listings and s
 
 ## Target Browsers
 
-PawMatch is designed for the Google Chrome and Microsoft Edge. The website also supports mobile browsers, including Safari on iOS and Chrome on Android, through responsive CSS.
+PawMatch is designed for Google Chrome and Microsoft Edge. The website also supports mobile browsers, including Safari on iOS and Chrome on Android, through responsive CSS.
+
+## Live Site
+
+https://pawmatch-three.vercel.app/
 
 ## Developer Manual
 
